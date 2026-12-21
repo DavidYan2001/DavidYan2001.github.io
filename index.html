@@ -7,6 +7,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" type="text/css" href="stylesheet.css?v=2">
   <link rel="icon" type="image/png" href="images/NUS_logotype.png">
+  <style>
+    .paper-list {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+      margin: 2px 0 12px;
+    }
+    .paper-list td {
+      padding: 14px 0;
+      vertical-align: middle;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .paper-list td:first-child { width: 190px; }
+    .paper-list td + td { padding-left: 20px; }
+    .paper-list img, .paper-list video {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .paper-list p { margin: 8px 0 0; }
+    @media (max-width: 560px) {
+      .paper-list, .paper-list tbody, .paper-list tr, .paper-list td { display: block; }
+      .paper-list tr { padding: 14px 0; }
+      .paper-list td { padding: 0; }
+      .paper-list td:first-child { width: auto; margin-bottom: 12px; }
+      .paper-list td + td { padding-left: 0; }
+    }
+  </style>
 </head>
 
 <body>
@@ -58,13 +88,13 @@
         </tbody></table>
 
         <h2>Preprints</h2>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin:auto;"><tbody>
+        <table class="paper-list"><tbody>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/CNS-Edit++.jpg' width="190">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">CNS-Edit++: Category-Agnostic 3D Editing with Coupled Neural Shape Representation</span><br>
              Jingyu Hu, <strong>Weilong Yan<sup>&#9993;</sup></strong>, Zhengzhe Liu, Haipeng Li, Ka-Hei Hui, Hao (Richard) Zhang, Chi-Wing Fu<br>
               <em>arxiv</em>, 2026<br>
@@ -75,10 +105,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/agentic_drama_gen.png' width="180">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">One Sentence, One Drama: Personalized Short-Form Drama Generation via Multi-Agent Systems</span><br>
               Yufei Shi*, <strong>Weilong Yan*</strong>, Naixuan Huang, Yucheng Chen, Chenyu Zhang, Tao He, Si Yong Yeo, Ming Li<br>
               <em>arxiv</em>, 2026<br>
@@ -89,10 +119,10 @@
           </tr>
         
           <!-- <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/4DPC^2hat.png' width="140">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">4DPC^2hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span><br>
               Xindan Zhang, <strong>Weilong Yan</strong>, Yufei Shi, Xuerui Qiu, Tao He, Ying Li, Ming Li, Hehe Fan<br>
               <em>Arxiv</em>, 2026<br>
@@ -106,18 +136,18 @@
 
         <!-- Publications Section -->
         <h2>Publications</h2>
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin:auto;"><tbody>
+        <table class="paper-list"><tbody>
 
 
            <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <video width="160" style="display:block;aspect-ratio:3/2" autoplay muted loop playsinline
                      poster="images/iclr27_proxy2world.jpg" aria-label="Proxy2World: whitebox scenes transform into generated worlds">
                 <source src="images/iclr27_proxy2world.mp4" type="video/mp4">
                 <img src="images/iclr27_proxy2world.png" width="160" alt="Proxy2World results">
               </video>
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Proxy2World: Learning to Generate Worlds from Lightweight Proxies without Seeing Them</span><br>
               Hongli Xu, <strong>Weilong Yan</strong>, Anbang Wang, Chunyu Zou, Siyu Hong, Jingwei Huang<br>
               <em>ICLR</em>, 2027<br>
@@ -128,10 +158,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/aaai27_branch-jepa.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Branch-JEPA: Finite-Support Predictive Distributions for JEPA World Models</span><br>
               Zhi Song, Ximing Xing, Zhenchao Tang, hanbo Huang, Jiehui Huang, <strong>Weilong Yan</strong>, Tianxu Lv, Minghao Yang, Zhongzheng Niu, Bing He, Lusheng Wang, Jianhua Yao<br>
               <em>AAAI</em>, 2027<br>
@@ -142,10 +172,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/4DPC^2hat.png' width="140">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">4DPC^2hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span><br>
               Xindan Zhang, <strong>Weilong Yan</strong>, Yufei Shi, Xuerui Qiu, Tao He, Ying Li, Ming Li, Hehe Fan<br>
               <em>ICML</em>, 2026<br>
@@ -156,10 +186,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/LaS-Comp.png' width="140">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">LaS-Comp: Zero-shot 3D Completion with Latent–Spatial Consistency</span><br>
               <strong>Weilong Yan</strong>, Haipeng Li, Hao Xu, Nianjin Ye, Yihao Ai, Shuaicheng Liu, Jingyu Hu<br>
               <em>CVPR</em>, 2026<br>
@@ -170,10 +200,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/SciEducator.png' width="130">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">SciEducator: Scientific Video Understanding and Educating via Deming-Cycle Multi-Agent System</span><br>
                Zhiyu Xu, <strong>Weilong Yan</strong>, Yufei Shi, Xin Meng, Tao He, Huiping Zhuang, Ming Li, Hehe Fan<br>
               <em>CVPR</em>, 2026<br>
@@ -184,10 +214,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/pvchat.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">PVChat: Personalized Video Chat with One-Shot Learning</span><br>
               Yufei Shi*, <strong>Weilong Yan*</strong>, Gang Xu, Yumeng Li, Yuchen Li, Zhenxi Li, Fei Richard Yu, Ming Li, Si Yong Yeo<br>
               <em>ICCV</em>, 2025<br>
@@ -198,10 +228,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/improving_alignment.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Improving Alignment in LVLMs with Debiased Self-Judgment</span><br>
               Sihan Yang, Chenhang Cui, Zihao Zhao, Yiyang Zhou, <strong>Weilong Yan</strong>, Ying Wei, Huaxiu Yao<br>
               <em>EMNLP Findings</em>, 2025<br>
@@ -212,10 +242,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/cvpr25_pipeline.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Synthetic-to-Real Self-supervised Robust Depth Estimation via Learning with Motion and Structure Priors</span><br>
               <strong>Weilong Yan</strong>, Ming Li, Haipeng Li, Shuwei Shao, Robby T. Tan<br>
               <em>CVPR</em>, 2025<br>
@@ -226,10 +256,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/homo_mix_pipeline.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Deep Homography Mixture for Single Image Rolling Shutter Correction</span><br>
               <strong>Weilong Yan</strong>, Robby T. Tan, Bing Zeng, Shuaicheng Liu<br>
               <em>ICCV</em>, 2023<br>
@@ -240,10 +270,10 @@
           </tr>
 
           <tr>
-            <td style="padding:10px;width:25%;vertical-align:middle">
+            <td>
               <img src='images/control_event_trigger.png' width="160">
             </td>
-            <td style="padding:10px;width:75%;vertical-align:middle">
+            <td>
               <span class="papertitle">Event-Triggered Learning Robust Tracking Control of Robotic Systems With Unknown Uncertainties</span><br>
               Zhinan Peng, <strong>Weilong Yan</strong>, Rui Huang, Hong Cheng, Kaibo Shi, Bijoy Kumar Ghosh<br>
               <em>IEEE TCAS-II</em>, 2023<br>
