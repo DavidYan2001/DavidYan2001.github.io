@@ -36,6 +36,81 @@
       .paper-list td:first-child { width: auto; margin-bottom: 12px; }
       .paper-list td + td { padding-left: 0; }
     }
+    :root {
+      --ink: #162738;
+      --copy: #303d4b;
+      --soft: #536475;
+      --link: #155fa8;
+      --rule: #dbe3ea;
+    }
+    body { margin: 0 22px 36px; color: var(--copy); }
+    body, td, p, a, strong { font-size: 15px; line-height: 1.5; }
+    a, strong { font-size: inherit; line-height: inherit; }
+    strong { color: var(--ink); }
+    a { color: var(--link); }
+    a:hover, a:focus-visible { color: #123e76; text-decoration: underline; text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    sup { line-height: 0; }
+    .profile { margin: 35px 0 24px; }
+    .profile .intro { vertical-align: middle; }
+    .profile p { margin: 0 0 12px; text-wrap: pretty; }
+    .profile .name { font-size: 34px; padding: 0; line-height: 1.2; font-weight: 700; letter-spacing: -.025em; color: var(--ink); }
+    .name span { margin-left: 5px; color: var(--soft); font: 400 .67em/1.3 'PingFang SC', sans-serif; letter-spacing: .04em; vertical-align: .075em; }
+    .profile .name-line { margin-bottom: 17px; text-align: center; }
+    .profile .photo { width: 30.5%; padding: 0 0 0 5%; vertical-align: middle; }
+    .profile img { display: block; width: 100%; height: auto; border-radius: 9px; }
+    .profile .email { margin: 15px 0 7px; }
+    .profile .email a { color: inherit; }
+    .profile .social { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin: 0; color: var(--rule); }
+    .social a { font-weight: 700; padding: 2px 0; white-space: nowrap; }
+    .social a + a::before { content: '/'; color: #aab7c4; margin: 0 12px; font-weight: 400; display: inline-block; }
+    h2 { font-size: 23px; font-weight: 700; color: var(--ink); margin: 24px 0 10px; letter-spacing: -.015em; line-height: 1.3; display: flex; align-items: center; gap: 15px; }
+    h2::after { content: ''; height: 1px; background: var(--rule); flex: 1; }
+    .news { border-spacing: 0; }
+    .news p { margin: 0; padding: 2px 0; display: grid; grid-template-columns: 92px minmax(0, 1fr); line-height: 1.46; text-wrap: pretty; }
+    .news time { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; line-height: 1.56; }
+    .news a { white-space: nowrap; }
+    .paper-list { margin: 0; }
+    .paper-list td { padding: 17px 0; line-height: 1.45; font-size: 14px; color: var(--soft); }
+    .paper-list tr:first-child td { padding-top: 7px; }
+    .paper-list tr:last-child td { padding-bottom: 6px; }
+    .paper-list tr + tr td { border-top: 1px solid #e9edf1; }
+    .paper-list td + td { padding-left: 23px; }
+    .paper-list video { border-radius: 5px; }
+    .papertitle { display: block; font-size: 16.5px; letter-spacing: -.009em; line-height: 1.3; color: var(--ink); margin-bottom: 5px; text-wrap: pretty; }
+    .paper-list .resources { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 14px; margin-top: 6px; }
+    .venue { font-weight: 700; color: var(--copy); padding-right: 14px; border-right: 1px solid #cbd6e1; line-height: 1.1; }
+    .resources a { font-weight: 700; }
+    .paper-list p { font-size: 14.5px; line-height: 1.45; margin: 6px 0 0; color: var(--copy); text-wrap: pretty; }
+    .service p { margin: 6px 0; }
+    @media (max-width: 680px) {
+      body { margin: 0 18px 25px; }
+      .profile { margin: 22px 0; }
+      .profile, .profile tbody { display: block; }
+      .profile tr { display: grid; grid-template-columns: 1fr min(22%, 95px); gap: 0 10px; align-items: center; }
+      .profile .intro { display: contents; }
+      .profile .photo { grid-column: 2; grid-row: 1; width: 100%; padding: 0; }
+      .profile p { grid-column: 1 / -1; margin: 12px 0 0; }
+      .profile .name-line { grid-column: 1; grid-row: 1; text-align: left; margin: 0; }
+      .profile .name { font-size: 29px; }
+      .name span { display: block; margin: 5px 0 0; }
+      .profile .social { justify-content: flex-start; font-size: 14px; }
+      .social a + a::before { margin: 0 clamp(5px, 1.7vw, 10px); }
+      .news p { grid-template-columns: 77px minmax(0, 1fr); padding: 4px 0; font-size: 14px; }
+      .news time { font-size: 13px; }
+      h2 { margin: 22px 0 8px; font-size: 21px; }
+    }
+    @media (max-width: 560px) {
+      .paper-list tr { padding: 18px 0; }
+      .paper-list tr + tr { border-top: 1px solid var(--rule); }
+      .paper-list tr td, .paper-list tr:first-child td, .paper-list tr:last-child td, .paper-list tr + tr td { padding: 0; border: 0; }
+      .paper-list td:first-child { margin-bottom: 14px; }
+      .paper-list tr:first-child { padding-top: 10px; }
+    }
+    @media (max-width: 365px) {
+      .profile .social { font-size: 13px; }
+      .social a + a::before { margin: 0 4px; }
+    }
   </style>
 </head>
 
@@ -45,45 +120,45 @@
       <td style="padding:0px">
 
         <!-- Introduction -->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+        <table class="profile" width="100%" cellspacing="0" cellpadding="0"><tbody>
           <tr style="padding:0px">
-            <td style="padding:2.5%;width:63%;vertical-align:middle">
-              <p style="text-align:center">
-                <span class="name">Yan Weilong (闫威龙)</span>
+            <td class="intro">
+              <p class="name-line">
+                <span class="name">Yan Weilong <span lang="zh-Hans">闫威龙</span></span>
               </p>
               <p>
-                I am a Ph.D. student majoring in Electrical and Computer Engineering (ECE) at <a href="https://www.nus.edu.sg/">National University of Singapore (NUS)</a>, supervised by Prof. <a href="https://tanrobby.github.io/">Robby T. Tan</a>. Before that, I received my bachelor degree from <a href="https://www.yingcai.uestc.edu.cn/">Yingcai Honors College</a>, in <a href="https://www.uestc.edu.cn/">University of Electronic Science and Technology of China (UESTC)</a>, majoring in Electronic Information Engineering and supervised by Prof. <a href="http://www.liushuaicheng.org/">Liu Shuaicheng</a> and Prof. <a href="https://faculty.uestc.edu.cn/chenghong/zh_CN/index.htm">Cheng Hong</a>.
+                I’m a PhD student in Electrical and Computer Engineering at the <a href="https://www.nus.edu.sg/">National University of Singapore (NUS)</a>, supervised by Prof. <a href="https://tanrobby.github.io/">Robby T. Tan</a>. I earned my bachelor’s degree in Electronic Information Engineering at <a href="https://www.yingcai.uestc.edu.cn/">Yingcai Honors College</a>, <a href="https://www.uestc.edu.cn/">University of Electronic Science and Technology of China (UESTC)</a>, where I was advised by Prof. <a href="http://www.liushuaicheng.org/">Liu Shuaicheng</a> and Prof. <a href="https://faculty.uestc.edu.cn/chenghong/zh_CN/index.htm">Cheng Hong</a>.
               </p>
               <p>
-                I have research interests in robotics and computer vision. My current research focuses on Spatial Intelligence and Multimodal Learning. Feel free to contact me!
+                I work on <strong>spatial intelligence</strong> and <strong>multimodal learning</strong>, with broader interests in robotics and computer vision.
               </p>
-              <p>Email: 1092443660ywl@gmail.com</p>
-              <p style="text-align:center">
-                <a href="https://github.com/DavidYan2001/">Github</a> &nbsp;/&nbsp;
-                <a href="https://www.xiaohongshu.com/user/profile/6117d74000000000010068f3">Rednote</a> &nbsp;/&nbsp;
-                <a href="https://scholar.google.com/citations?user=Pnj4k5MAAAAJ&hl=en">Google Scholar</a> &nbsp;/&nbsp;
+              <p class="email">Email: <a href="mailto:1092443660ywl@gmail.com">1092443660ywl@gmail.com</a></p>
+              <p class="social">
+                <a href="https://github.com/DavidYan2001/">GitHub</a>
+                <a href="https://www.xiaohongshu.com/user/profile/6117d74000000000010068f3">RedNote</a>
+                <a href="https://scholar.google.com/citations?user=Pnj4k5MAAAAJ&hl=en">Google Scholar</a>
                 <a href="https://www.linkedin.com/in/%E5%A8%81%E9%BE%99-%E9%97%AB-656581290/">LinkedIn</a>
               </p>
             </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <a href="images/selfie2.jpg"><img style="width:80%;max-width:80%" alt="profile photo" src="images/selfie2.jpg" class="hoverZoomLink"></a>
+            <td class="photo">
+              <a href="images/selfie2.jpg"><img width="1279" height="1706" alt="profile photo" src="images/selfie2.jpg" class="hoverZoomLink"></a>
             </td>
           </tr>
         </tbody></table>
 
         <!-- News Section -->
         <h2>News</h2>
-        <table width="100%" align="center" border="0" cellpadding="20"><tbody>
+        <table class="news" width="100%"><tbody>
           <tr>
             <td style="padding:0px;width:100%;vertical-align:middle">
-              <p><strong>[Dec. 2026]</strong> "Proxy2World" is accepted by <a href="https://iclr.cc/">ICLR 2027</a>!</p>
-              <p><strong>[Dec. 2026]</strong> "Branch-JEPA" is accepted by <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027</a>!</p>
-              <p><strong>[May. 2026]</strong> "4DPC<sup>2</sup>hat" is accepted by <a href="https://icml.cc/Conferences/2026">ICML 2026</a>!</p>
-              <p><strong>[Feb. 2026]</strong> "LaS-Comp" and "SciEducator" are accepted by <a href="https://cvpr.thecvf.com/Conferences/2026">CVPR 2026</a>!</p>
-              <p><strong>[Jun. 2025]</strong> "PVChat" is accepted by <a href="https://iccv.thecvf.com/">ICCV 2025</a>!</p>
-              <p><strong>[Feb. 2025]</strong> "Syn2Real-Depth“ is accepted by <a href="https://cvpr.thecvf.com/Conferences/2025">CVPR 2025</a>!</p>
-              <p><strong>[Jul. 2023]</strong> "Deep Homography Mixture for Single Image Rolling Shutter Correction" is accepted by <a href="https://iccv2023.thecvf.com/">ICCV 2023</a>!</p>
-              <p><strong>[Jan. 2023]</strong> "Event-Triggered Learning Robust Tracking Control of Robotic Systems With Unknown Uncertainties" is accepted by <a href="https://ieeexplore.ieee.org/xpl/mostRecentIssue.jsp?punumber=8920">TCAS-II</a>!</p>
+              <p><time datetime="2026-12">Dec 2026</time><span>Proxy2World accepted at <a href="https://iclr.cc/">ICLR 2027</a>.</span></p>
+              <p><time datetime="2026-12">Dec 2026</time><span>Branch-JEPA accepted at <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI 2027</a>.</span></p>
+              <p><time datetime="2026-05">May 2026</time><span>4DPC<sup>2</sup>hat accepted at <a href="https://icml.cc/Conferences/2026">ICML 2026</a>.</span></p>
+              <p><time datetime="2026-02">Feb 2026</time><span>LaS-Comp and SciEducator accepted at <a href="https://cvpr.thecvf.com/Conferences/2026">CVPR 2026</a>.</span></p>
+              <p><time datetime="2025-06">Jun 2025</time><span>PVChat accepted at <a href="https://iccv.thecvf.com/">ICCV 2025</a>.</span></p>
+              <p><time datetime="2025-02">Feb 2025</time><span>Syn2Real-Depth accepted at <a href="https://cvpr.thecvf.com/Conferences/2025">CVPR 2025</a>.</span></p>
+              <p><time datetime="2023-07">Jul 2023</time><span>Deep Homography Mixture for Single Image Rolling Shutter Correction accepted at <a href="https://iccv2023.thecvf.com/">ICCV 2023</a>.</span></p>
+              <p><time datetime="2023-01">Jan 2023</time><span>Event-Triggered Learning Robust Tracking Control of Robotic Systems With Unknown Uncertainties accepted by <a href="https://ieeexplore.ieee.org/xpl/mostRecentIssue.jsp?punumber=8920">TCAS-II</a>.</span></p>
             </td>
           </tr>
         </tbody></table>
@@ -100,11 +175,9 @@
               </video>
             </td>
             <td>
-              <span class="papertitle">WorldBridge: Bridging Scattered Views for Coherent 3D World Generation</span><br>
+              <span class="papertitle">WorldBridge: Bridging Scattered Views for Coherent 3D World Generation</span>
               <strong>Weilong Yan</strong>, Jingyu Hu, Hongli Xu, Yifan Zhan, Beibei Lin, Anbang Wang, Qinqian Lei, Jingwei Huang, Robby T. Tan<br>
-              <em>arXiv</em>, 2026<br>
-              <a href="https://arxiv.org/pdf/2611.34079">PDF</a> &nbsp;/&nbsp;
-              <a href="https://davidyan2001.github.io/WorldBridge/">Project Page</a>
+              <div class="resources"><span class="venue">arXiv 2026</span> <a href="https://arxiv.org/pdf/2611.34079">PDF</a> <a href="https://davidyan2001.github.io/WorldBridge/">Project Page</a></div>
               <p>WorldBridge connects scattered images with little or no visual overlap into a coherent 3D world, generating the unseen spaces between them.</p>
             </td>
           </tr>
@@ -114,11 +187,9 @@
               <img height="86" loading="lazy" decoding="async" src='images/thumb-cns-edit.webp' width="190">
             </td>
             <td>
-              <span class="papertitle">CNS-Edit++: Category-Agnostic 3D Editing with Coupled Neural Shape Representation</span><br>
+              <span class="papertitle">CNS-Edit++: Category-Agnostic 3D Editing with Coupled Neural Shape Representation</span>
              Jingyu Hu, <strong>Weilong Yan<sup>&#9993;</sup></strong>, Zhengzhe Liu, Haipeng Li, Ka-Hei Hui, Hao (Richard) Zhang, Chi-Wing Fu<br>
-              <em>arxiv</em>, 2026<br>
-              <a href="https://arxiv.org/abs/2607.16577">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">arXiv 2026</span> <a href="https://arxiv.org/abs/2607.16577">PDF</a></div>
               <p>A category-agnostic and general method that leverages 3D foundation models prior to editing 3D shapes in latent space.</p>
             </td>
           </tr>
@@ -128,11 +199,9 @@
               <img height="100" loading="lazy" decoding="async" src='images/thumb-agentic_drama_gen.webp' width="180">
             </td>
             <td>
-              <span class="papertitle">One Sentence, One Drama: Personalized Short-Form Drama Generation via Multi-Agent Systems</span><br>
+              <span class="papertitle">One Sentence, One Drama: Personalized Short-Form Drama Generation via Multi-Agent Systems</span>
               Yufei Shi*, <strong>Weilong Yan*</strong>, Naixuan Huang, Yucheng Chen, Chenyu Zhang, Tao He, Si Yong Yeo, Ming Li<br>
-              <em>arxiv</em>, 2026<br>
-              <a href="https://arxiv.org/abs/2605.22144">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">arXiv 2026</span> <a href="https://arxiv.org/abs/2605.22144">PDF</a></div>
               <p>A multi-agent system that focuses on a single sentence to short-drama generation with pacing, narrative coherence, and 3D consistency.</p>
             </td>
           </tr>
@@ -142,11 +211,9 @@
               <img height="168" loading="lazy" decoding="async" src='images/thumb-4dpc2hat.webp' width="140">
             </td>
             <td>
-              <span class="papertitle">4DPC^2hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span><br>
+              <span class="papertitle">4DPC<sup>2</sup>hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span>
               Xindan Zhang, <strong>Weilong Yan</strong>, Yufei Shi, Xuerui Qiu, Tao He, Ying Li, Ming Li, Hehe Fan<br>
-              <em>Arxiv</em>, 2026<br>
-              <a href="">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">arXiv 2026</span> </div>
               <p>The first framework that makes the MLLMs aware of dynamic point clouds.</p>
             </td>
           </tr> -->
@@ -167,12 +234,9 @@
               </video>
             </td>
             <td>
-              <span class="papertitle">Proxy2World: Learning to Generate Worlds from Lightweight Proxies without Seeing Them</span><br>
+              <span class="papertitle">Proxy2World: Learning to Generate Worlds from Lightweight Proxies without Seeing Them</span>
               Hongli Xu, <strong>Weilong Yan</strong>, Anbang Wang, Chunyu Zou, Siyu Hong, Jingwei Huang<br>
-              <em>ICLR</em>, 2027<br>
-              <a href="https://arxiv.org/abs/2609.35023">PDF</a> &nbsp;/&nbsp;
-              <a href="https://dumdumgura.github.io/proxy2world/">Project Page</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">ICLR 2027</span> <a href="https://arxiv.org/abs/2609.35023">PDF</a> <a href="https://dumdumgura.github.io/proxy2world/">Project Page</a></div>
               <p>We present Proxy2World, a controllable world model that learns video world generation from coarse and lightweight proxies, utilizing ordinary posed RGBD videos, without training on proxy-video pairs. </p>
             </td>
           </tr>
@@ -182,11 +246,9 @@
               <img height="68" loading="lazy" decoding="async" src='images/thumb-aaai27_branch-jepa.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">Branch-JEPA: Finite-Support Predictive Distributions for JEPA World Models</span><br>
+              <span class="papertitle">Branch-JEPA: Finite-Support Predictive Distributions for JEPA World Models</span>
               Zhi Song, Ximing Xing, Zhenchao Tang, hanbo Huang, Jiehui Huang, <strong>Weilong Yan</strong>, Tianxu Lv, Minghao Yang, Zhongzheng Niu, Bing He, Lusheng Wang, Jianhua Yao<br>
-              <em>AAAI</em>, 2027<br>
-              <a href="https://arxiv.org/abs/2607.05238">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">AAAI 2027</span> <a href="https://arxiv.org/abs/2607.05238">PDF</a></div>
               <p>We introduce Branch-JEPA, which replaces the point-valued transition with a context-weighted finite set of latent successors. </p>
             </td>
           </tr>
@@ -196,11 +258,9 @@
               <img height="168" loading="lazy" decoding="async" src='images/thumb-4dpc2hat.webp' width="140">
             </td>
             <td>
-              <span class="papertitle">4DPC^2hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span><br>
+              <span class="papertitle">4DPC<sup>2</sup>hat: Towards Dynamic Point Cloud Understanding with Failure-Aware Bootstrapping</span>
               Xindan Zhang, <strong>Weilong Yan</strong>, Yufei Shi, Xuerui Qiu, Tao He, Ying Li, Ming Li, Hehe Fan<br>
-              <em>ICML</em>, 2026<br>
-              <a href="https://arxiv.org/abs/2602.03890">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">ICML 2026</span> <a href="https://arxiv.org/abs/2602.03890">PDF</a></div>
               <p>The first framework that makes the MLLMs aware of the dynamic point cloud sequences.</p>
             </td>
           </tr>
@@ -210,11 +270,9 @@
               <img height="136" loading="lazy" decoding="async" src='images/thumb-las-comp.webp' width="140">
             </td>
             <td>
-              <span class="papertitle">LaS-Comp: Zero-shot 3D Completion with Latent–Spatial Consistency</span><br>
+              <span class="papertitle">LaS-Comp: Zero-shot 3D Completion with Latent–Spatial Consistency</span>
               <strong>Weilong Yan</strong>, Haipeng Li, Hao Xu, Nianjin Ye, Yihao Ai, Shuaicheng Liu, Jingyu Hu<br>
-              <em>CVPR</em>, 2026<br>
-              <a href="https://arxiv.org/abs/2602.18735">PDF</a> &nbsp;/&nbsp;
-              <a href="https://github.com/DavidYan2001/LaS-Comp">Code</a>
+              <div class="resources"><span class="venue">CVPR 2026</span> <a href="https://arxiv.org/abs/2602.18735">PDF</a> <a href="https://github.com/DavidYan2001/LaS-Comp">Code</a></div>
               <p>A framework that studies to unleash the power of 3D generative foundation model for zero-shot real-world 3D completion.</p>
             </td>
           </tr>
@@ -224,11 +282,9 @@
               <img height="175" loading="lazy" decoding="async" src='images/thumb-scieducator.webp' width="130">
             </td>
             <td>
-              <span class="papertitle">SciEducator: Scientific Video Understanding and Educating via Deming-Cycle Multi-Agent System</span><br>
+              <span class="papertitle">SciEducator: Scientific Video Understanding and Educating via Deming-Cycle Multi-Agent System</span>
                Zhiyu Xu, <strong>Weilong Yan</strong>, Yufei Shi, Xin Meng, Tao He, Huiping Zhuang, Ming Li, Hehe Fan<br>
-              <em>CVPR</em>, 2026<br>
-              <a href="https://arxiv.org/abs/2511.17943">PDF</a> &nbsp;/&nbsp;
-              <a href="">Code</a>
+              <div class="resources"><span class="venue">CVPR 2026</span> <a href="https://arxiv.org/abs/2511.17943">PDF</a></div>
               <p> The first multi-agent system for scientific video understanding and education.</p>
             </td>
           </tr>
@@ -238,11 +294,9 @@
               <img height="124" loading="lazy" decoding="async" src='images/thumb-pvchat.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">PVChat: Personalized Video Chat with One-Shot Learning</span><br>
+              <span class="papertitle">PVChat: Personalized Video Chat with One-Shot Learning</span>
               Yufei Shi*, <strong>Weilong Yan*</strong>, Gang Xu, Yumeng Li, Yuchen Li, Zhenxi Li, Fei Richard Yu, Ming Li, Si Yong Yeo<br>
-              <em>ICCV</em>, 2025<br>
-              <a href="https://arxiv.org/abs/2503.17069">PDF</a> &nbsp;/&nbsp;
-              <a href="https://github.com/DavidYan2001/PVChat">Code</a>
+              <div class="resources"><span class="venue">ICCV 2025</span> <a href="https://arxiv.org/abs/2503.17069">PDF</a> <a href="https://github.com/DavidYan2001/PVChat">Code</a></div>
               <p> The first personalized ViLLM that enables subject-aware question answering (QA) from a single video for each subject.</p>
             </td>
           </tr>
@@ -252,11 +306,9 @@
               <img height="98" loading="lazy" decoding="async" src='images/thumb-improving_alignment.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">Improving Alignment in LVLMs with Debiased Self-Judgment</span><br>
+              <span class="papertitle">Improving Alignment in LVLMs with Debiased Self-Judgment</span>
               Sihan Yang, Chenhang Cui, Zihao Zhao, Yiyang Zhou, <strong>Weilong Yan</strong>, Ying Wei, Huaxiu Yao<br>
-              <em>EMNLP Findings</em>, 2025<br>
-              <a href="https://arxiv.org/abs/2508.20655">PDF</a> &nbsp;/&nbsp;
-              <a href="https://github.com/sihany077/LVLM_Debiased_Self_Judge">Code</a>
+              <div class="resources"><span class="venue">EMNLP Findings 2025</span> <a href="https://arxiv.org/abs/2508.20655">PDF</a> <a href="https://github.com/sihany077/LVLM_Debiased_Self_Judge">Code</a></div>
               <p> A framework that enables the model to autonomously improve alignment.</p>
             </td>
           </tr>
@@ -266,11 +318,9 @@
               <img height="92" loading="lazy" decoding="async" src='images/thumb-cvpr25_pipeline.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">Synthetic-to-Real Self-supervised Robust Depth Estimation via Learning with Motion and Structure Priors</span><br>
+              <span class="papertitle">Synthetic-to-Real Self-supervised Robust Depth Estimation via Learning with Motion and Structure Priors</span>
               <strong>Weilong Yan</strong>, Ming Li, Haipeng Li, Shuwei Shao, Robby T. Tan<br>
-              <em>CVPR</em>, 2025<br>
-              <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Yan_Synthetic-to-Real_Self-supervised_Robust_Depth_Estimation_via_Learning_with_Motion_and_CVPR_2025_paper.pdf">PDF</a> &nbsp;/&nbsp;
-              <a href="https://github.com/DavidYan2001/Synthetic2Real-Depth">Code</a>
+              <div class="resources"><span class="venue">CVPR 2025</span> <a href="https://openaccess.thecvf.com/content/CVPR2025/papers/Yan_Synthetic-to-Real_Self-supervised_Robust_Depth_Estimation_via_Learning_with_Motion_and_CVPR_2025_paper.pdf">PDF</a> <a href="https://github.com/DavidYan2001/Synthetic2Real-Depth">Code</a></div>
               <p>A synthetic-to-real self-supervised depth estimation method leveraging motion and scene priors, from daytime to adverse conditions.</p>
             </td>
           </tr>
@@ -280,11 +330,9 @@
               <img height="120" loading="lazy" decoding="async" src='images/thumb-homo_mix_pipeline.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">Deep Homography Mixture for Single Image Rolling Shutter Correction</span><br>
+              <span class="papertitle">Deep Homography Mixture for Single Image Rolling Shutter Correction</span>
               <strong>Weilong Yan</strong>, Robby T. Tan, Bing Zeng, Shuaicheng Liu<br>
-              <em>ICCV</em>, 2023<br>
-              <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Yan_Deep_Homography_Mixture_for_Single_Image_Rolling_Shutter_Correction_ICCV_2023_paper.pdf">PDF</a> &nbsp;/&nbsp;
-              <a href="https://github.com/DavidYan2001/Deep_RS-HM">Code</a>
+              <div class="resources"><span class="venue">ICCV 2023</span> <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Yan_Deep_Homography_Mixture_for_Single_Image_Rolling_Shutter_Correction_ICCV_2023_paper.pdf">PDF</a> <a href="https://github.com/DavidYan2001/Deep_RS-HM">Code</a></div>
               <p>We propose a deep homography mixture model using learned motion bases from natural video data to correct rolling shutter distortion.</p>
             </td>
           </tr>
@@ -294,10 +342,9 @@
               <img height="120" loading="lazy" decoding="async" src='images/thumb-control_event_trigger.webp' width="160">
             </td>
             <td>
-              <span class="papertitle">Event-Triggered Learning Robust Tracking Control of Robotic Systems With Unknown Uncertainties</span><br>
+              <span class="papertitle">Event-Triggered Learning Robust Tracking Control of Robotic Systems With Unknown Uncertainties</span>
               Zhinan Peng, <strong>Weilong Yan</strong>, Rui Huang, Hong Cheng, Kaibo Shi, Bijoy Kumar Ghosh<br>
-              <em>IEEE TCAS-II</em>, 2023<br>
-              <a href="https://ieeexplore.ieee.org/document/10035440">PDF</a>
+              <div class="resources"><span class="venue">IEEE TCAS-II 2023</span> <a href="https://ieeexplore.ieee.org/document/10035440">PDF</a></div>
               <p>This work addresses tracking control of robotic systems with unmatched uncertainty using adaptive dynamic planning (ADP).</p>
             </td>
           </tr>
@@ -306,7 +353,7 @@
 
         <!-- Academic Service -->
         <h2>Academic Services</h2>
-        <table width="100%" align="center" border="0" cellpadding="20"><tbody>
+        <table class="service" width="100%" cellspacing="0"><tbody>
           <tr>
             <td style="padding:0px;width:100%;vertical-align:middle">
               <p>Serve as a regular reviewer for conferences including CVPR, ICLR, NIPS, ICCV, ECCV, AAAI, ICRA, IROS.</p>
